@@ -1,20 +1,16 @@
 # Getting started
 
-Laravel Office Converter is powered by LibreOffice and converts supported documents, spreadsheets,
-presentations, drawings, and images. Start from a local file, raw content, or a Laravel upload, then retrieve
-the converted file or save it with Laravel Storage.
-
 ## Requirements
 
 | Requirement | Supported versions or setup |
 | --- | --- |
-| PHP | 8.2 or later in the PHP 8.x series, with DOM, XML, and ZIP |
-| Laravel | 12 with PHP 8.2+; 13 with PHP 8.3+ |
+| PHP | PHP 8.2 or later in the 8.x series, with the DOM, XML, and ZIP extensions |
+| Laravel | 12 (PHP 8.2+) or 13 (PHP 8.3+) |
 | Operating system | Windows, Linux, or macOS |
-| External command | LibreOffice installed on `PATH` or configured with `LIBREOFFICE_BINARY` |
+| LibreOffice | Install separately and make the executable available on `PATH` or set `LIBREOFFICE_BINARY` |
 
-LibreOffice is installed separately. Compatibility depends on whether it can complete the requested
-conversion; the package does not check its version number.
+Compatibility depends on whether your LibreOffice installation can complete the requested conversion.
+There is no minimum version check.
 
 ## Install the package
 
@@ -37,6 +33,10 @@ brew install --cask libreoffice
 
 Without Homebrew, download the Apple Silicon or Intel `.dmg` from the LibreOffice website and move
 LibreOffice to Applications as described in the official instructions.
+
+If `soffice` is outside your application's `PATH`, set `LIBREOFFICE_BINARY` in `.env`. For an installation in
+Applications, use `/Applications/LibreOffice.app/Contents/MacOS/soffice`.
+[Homebrew cask definition](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/l/libreoffice.rb)
 
 ### Ubuntu and Debian
 
@@ -71,18 +71,18 @@ Keep the single quotes so spaces and backslashes are read correctly. Adjust the 
 
 ## Configuration
 
-The package uses `soffice.com` on Windows and `soffice` elsewhere. If it is not on `PATH`, set its path in
-`.env`; publishing the config is not required:
+The package looks for `soffice.com` on Windows and `soffice` elsewhere. If the executable is outside `PATH`,
+set its path in `.env`.
 
 ```dotenv
 LIBREOFFICE_BINARY=/usr/bin/soffice
 ```
 
-See [Configuration](./configuration) to change timeouts, size limits, or temporary storage.
+Publish the config to change the timeout, size limits, or temporary directory. [Configuration](./configuration)
 
 ## Quick start
 
-This example receives a valid Laravel upload, converts it to PDF, and streams it to the default Storage disk:
+Pass a valid `UploadedFile` from your request to convert it to PDF and stream it to the default Storage disk.
 
 ```php
 use Mattmy\OfficeConverter\Enums\Format;
@@ -93,12 +93,12 @@ $path = Office::fromUploadedFile($request->file('document'))
     ->storeAs('converted-documents', 'report.pdf');
 ```
 
-`$path` is the stored path, or `false` if the selected disk reports a failure. The input and result can each be
-used once. To retry after a conversion or storage failure, create a new input and convert it again.
+On success, `$path` is `converted-documents/report.pdf`. If the disk reports failure by returning `false`,
+`storeAs()` passes that value through. [Storage behavior](./outputs#storage-behavior)
 
 ## Next steps
 
 - [Choose an input source](./inputs).
-- [Check every supported input-to-output conversion](./supported-conversions).
+- [Check supported conversions](./supported-conversions).
 - [Read bytes or store the result](./outputs).
 - [Handle errors](./errors-and-troubleshooting).

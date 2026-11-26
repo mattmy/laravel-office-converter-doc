@@ -24,18 +24,17 @@ php artisan vendor:publish --tag=office-converter-config
 | `max_output_bytes` | — | 200 MiB | Maximum accepted completed artifact size |
 | `temporary_directory` | — | `storage/framework/laravel-office-converter` | Parent directory for temporary conversion files |
 
-`binary` must be a non-empty string. `timeout` must be a finite positive integer or float. Both byte limits must be
-positive integers. The temporary directory must be an absolute local path that can be created and written.
-Invalid values throw `EnvironmentUnavailable` when an operation starts.
+`binary` must be a non-empty string. `timeout` must be a finite positive integer or float. Both size limits
+take positive integers in bytes and apply to the whole file, including HTML and SVG. Use an absolute local
+path for the temporary directory. The package must be able to create it if needed and write to it.
 
-The output byte limit is checked after LibreOffice exits; it does not cap temporary disk use while the process
-is running.
+The package reads and validates settings when it creates an `OfficeDocument`. Invalid values throw
+`EnvironmentUnavailable`. Each document keeps those settings for its conversion. If you use Laravel
+`config:cache`, rebuild the cache after changing the config or `LIBREOFFICE_BINARY`.
+
+The output size limit applies after the process exits, so temporary disk usage during conversion can exceed it.
 
 ## Executable scope
 
-`LIBREOFFICE_BINARY` can point to LibreOffice or a compatible executable of your choice. The timeout only
-stops the process the package directly manages; it does not guarantee that all child processes stop.
-See [Performance and security](./performance-and-security) for environment responsibilities.
-
-Settings are read and validated when you create an input object, and stay the same for that conversion.
-Laravel `config:cache` is supported.
+`LIBREOFFICE_BINARY` can point to LibreOffice or a compatible executable. The timeout covers the process
+the package directly manages. [Performance and security](./performance-and-security)

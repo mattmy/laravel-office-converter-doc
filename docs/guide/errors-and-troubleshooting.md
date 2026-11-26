@@ -24,11 +24,10 @@ try {
 }
 ```
 
-This example uses a fixed destination. If the destination comes from user input, validate it and handle
-`InvalidArgumentException` separately. Storage exceptions still follow your application's error handling.
+Validate destinations supplied by users and handle `InvalidArgumentException` separately.
 
-Do not show raw exception details to end users. Messages are bounded and workspace paths are removed, but they
-are intended for server diagnostics.
+Show users a generic error. The package gives fixed messages for process failures and disables stdout and
+stderr capture. The underlying exception may contain paths or command details, so check what your application logs.
 
 ## Exception categories
 
@@ -37,11 +36,10 @@ are intended for server diagnostics.
 | `EnvironmentUnavailable` | Configuration is invalid, or the configured executable cannot be found or started |
 | `InvalidOfficeInput` | The source is missing, unreadable, an invalid upload, too large, or does not match an accepted format |
 | `UnsupportedConversion` | The requested `Format` is unavailable for the input family |
-| `ConversionFailed` | Conversion failed or timed out, or the output is missing, invalid, too large, or contains more than one file |
-| `AlreadyConsumed` | An `OfficeDocument` or `ConvertedOffice` was used after its first operation |
+| `ConversionFailed` | The process failed or timed out, or the package could not validate or read a single output file |
+| `AlreadyConsumed` | A second `convertTo()` call, or a second use of a `ConvertedOffice` through `output()` or `storeAs()` |
 
-`AlreadyConsumed` also extends `LogicException`. Check the return value of `storeAs()`: a disk can report
-failure by returning `false` instead of throwing an exception.
+`AlreadyConsumed` also extends `LogicException`.
 
 ## LibreOffice cannot be found
 
@@ -50,16 +48,14 @@ absolute executable path.
 
 ## A supported format still fails
 
-Check whether the configured LibreOffice executable can perform the same conversion, and review the server
-error. Missing conversion filters or incompatible commands cause `ConversionFailed`; the package checks the
-conversion result, not the LibreOffice version number.
+Try the same conversion with the configured LibreOffice executable and review the server error. Missing
+filters or incompatible commands can cause `ConversionFailed`.
 
 ## HTML conversion fails with an image
 
 HTML output must be a single file. If LibreOffice creates separate images or other supporting files,
 the conversion fails. Choose PDF or another single-file format.
 
-## Storage returns false or throws
+## Storage returns `false` or throws
 
-Check the selected disk's connection, permissions, and settings. The result cannot be reused, and its temporary
-files have been cleaned up. To retry, create a new input and convert it again.
+Check the selected disk's settings, connection, and write permissions. To retry, create a new input and convert it again.

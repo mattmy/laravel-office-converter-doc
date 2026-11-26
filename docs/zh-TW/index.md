@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Laravel Office Converter
   text: Laravel 的文件轉換器
-  tagline: 使用 LibreOffice 轉換文件、試算表、簡報、繪圖與圖片，並透過 Laravel Storage 輕鬆儲存。
+  tagline: 使用 LibreOffice 轉換文件、試算表、簡報、繪圖與圖片。
   actions:
     - theme: brand
       text: 開始使用
@@ -14,13 +14,10 @@ hero:
       link: /zh-TW/guide/supported-conversions
 
 features:
-  - title: 基於 LibreOffice
-    details: 使用 LibreOffice 轉換 23 種支援的文件、試算表、簡報、繪圖與圖片格式。
-  - title: 彈性的輸入方式
-    details: 可從本機檔案、原始內容或 Laravel 上傳檔案開始轉換。
-  - title: 簡易儲存
-    details: 直接取得轉換後的檔案，或儲存至任一 Laravel Storage disk。
+  - title: 23 種輸入格式
+    details: 支援的格式都可轉成 PDF，也可依輸入格式選擇其他輸出。
+  - title: 輸入來源
+    details: 使用本機檔案、原始位元組或 Laravel 上傳檔案。
+  - title: 輸出方式
+    details: 讀取轉換後的位元組，或串流寫入 Laravel Storage 磁碟。
 ---
-
-請先閱讀[系統需求與第一次轉換](/zh-TW/guide/getting-started)，或查看完整的
-[輸入到輸出列表](/zh-TW/guide/supported-conversions)。

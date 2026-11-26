@@ -5,7 +5,7 @@ other combinations throw `UnsupportedConversion` before LibreOffice starts.
 
 ## Input-to-output list
 
-Inputs are `InputFormat` cases; outputs are `Format` cases. Every input in a row supports all outputs in that row.
+Choose a `Format` from the same row as your `InputFormat`.
 
 | Family | Inputs | Available outputs |
 | --- | --- | --- |
@@ -19,19 +19,23 @@ resolve to `InputFormat::HTML` and `InputFormat::JPEG` respectively.
 
 ## Output extensions
 
-Output extensions match the lowercase `Format` case name, except `Format::JPEG`, which uses `.jpg`.
-The selected format determines the final extension, regardless of the supplied filename.
+The target `Format` sets the final extension. It uses the lowercase case name, with `.jpg` for `Format::JPEG`.
 
 ## Format-specific results
 
 - CSV output uses UTF-8, commas as field separators, double quotes as text delimiters, and the first worksheet only.
 - TXT output is UTF-8.
 - HTML output must be a single file. Separate images or other supporting files make the conversion fail.
-- PNG, JPEG, SVG, and WebP produce one image. You cannot select a page, and the package does not guarantee
-  which page LibreOffice uses from a multi-page source.
+- PNG, JPEG, SVG, and WebP produce one image. LibreOffice chooses which page to export from a multi-page source.
 - Convert a multi-page Draw or PDF source to PDF when every page must remain in one output.
 - PDF input belongs to the Draw family. Converting it does not perform OCR or reconstruct editable document
   structure.
 
-A successful conversion produces one non-empty file within the size limit that passes the format checks.
-It does not guarantee lossless conversion, identical appearance, or full Microsoft Office compatibility.
+A successful conversion produces a single non-empty file that passes the size and format checks. Layout and
+formatting can vary with the LibreOffice version, operating system, and installed fonts.
+
+## HTML conversion samples
+
+To compare HTML-to-DOCX and HTML-to-PDF output, clone the package repository and use the files in
+`docx_tests/`. Composer packages and Git archives exclude this directory.
+[HTML samples](https://github.com/mattmy/laravel-office-converter/tree/v0.2.4/docx_tests)

@@ -11,8 +11,6 @@ use Mattmy\OfficeConverter\Facades\Office;
 use Mattmy\OfficeConverter\OfficeDocument;
 ```
 
-The signatures below show parameter and return types.
-
 ## Create an OfficeDocument
 
 ```php
@@ -22,10 +20,10 @@ Office::fromUploadedFile(UploadedFile $file): OfficeDocument
 ```
 
 - `fromPath()` snapshots an absolute, readable, non-symbolic-link local file.
-- `fromContent()` snapshots a binary string; you must specify its `InputFormat`.
+- `fromContent()` snapshots a binary string with the specified `InputFormat`.
 - `fromUploadedFile()` snapshots a valid Laravel upload, using its original extension and checking its contents.
 
-See [Choosing an input](./inputs) for input rules and [Supported conversions](./supported-conversions) for all formats.
+See the allowed input sources and their validation rules. [Choosing an input](./inputs)
 
 ## Convert an OfficeDocument
 
@@ -56,13 +54,19 @@ its temporary conversion files. See [Retrieving and storing output](./outputs).
 
 ## Exceptions
 
-All package exceptions implement `Mattmy\OfficeConverter\Contracts\OfficeConverterException`:
-`EnvironmentUnavailable`, `InvalidOfficeInput`, `UnsupportedConversion`,
-`ConversionFailed`, and `AlreadyConsumed`, all under `Mattmy\OfficeConverter\Exceptions`. Storage destination validation uses PHP's
-`InvalidArgumentException`; Storage/Flysystem failures are not converted. See
-[Errors and troubleshooting](./errors-and-troubleshooting).
+The following classes live in `Mattmy\OfficeConverter\Exceptions` and implement
+`Mattmy\OfficeConverter\Contracts\OfficeConverterException`.
+
+- `EnvironmentUnavailable`
+- `InvalidOfficeInput`
+- `UnsupportedConversion`
+- `ConversionFailed`
+- `AlreadyConsumed`
+
+Invalid Storage destinations throw PHP's `InvalidArgumentException`. Storage and Flysystem exceptions pass
+through unchanged. [Errors and troubleshooting](./errors-and-troubleshooting)
 
 ## Laravel configuration
 
-The config file is `config/office-converter.php`; its publish tag is `office-converter-config`.
+The config file is `config/office-converter.php`. Publish it with the `office-converter-config` tag.
 `LIBREOFFICE_BINARY` overrides the executable path. See [Configuration](./configuration) for all keys and defaults.

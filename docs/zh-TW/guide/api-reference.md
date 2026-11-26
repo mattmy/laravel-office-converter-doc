@@ -11,8 +11,6 @@ use Mattmy\OfficeConverter\Facades\Office;
 use Mattmy\OfficeConverter\OfficeDocument;
 ```
 
-以下列出方法簽章，方便查閱參數與回傳型別。
-
 ## 建立 OfficeDocument
 
 ```php
@@ -25,7 +23,7 @@ Office::fromUploadedFile(UploadedFile $file): OfficeDocument
 - `fromContent()`：從完整內容建立快照，須提供 `InputFormat`。
 - `fromUploadedFile()`：從有效的 Laravel 上傳檔案建立快照，以原始副檔名判斷格式並驗證內容。
 
-輸入格式與限制請看[選擇輸入方式](./inputs)及[支援的轉換](./supported-conversions)。
+各種來源的限制與驗證規則請看[選擇輸入方式](./inputs)。
 
 ## 轉換 OfficeDocument
 
@@ -57,7 +55,8 @@ $converted->storeAs(
 
 ## 例外
 
-套件例外都實作 `Mattmy\OfficeConverter\Contracts\OfficeConverterException`：
+以下類別都位於 `Mattmy\OfficeConverter\Exceptions`，並實作
+`Mattmy\OfficeConverter\Contracts\OfficeConverterException`。
 
 - `EnvironmentUnavailable`
 - `InvalidOfficeInput`
@@ -65,9 +64,8 @@ $converted->storeAs(
 - `ConversionFailed`
 - `AlreadyConsumed`
 
-這些類別位於 `Mattmy\OfficeConverter\Exceptions`。不合法的 Storage 目的地使用 PHP 的
-`InvalidArgumentException`；Storage／Flysystem 例外原樣拋出。
-處理範例請看[錯誤與疑難排解](./errors-and-troubleshooting)。
+儲存路徑或檔名無效時會拋出 PHP 的 `InvalidArgumentException`。Storage 與 Flysystem 例外會原樣拋出。
+[錯誤與疑難排解](./errors-and-troubleshooting)
 
 ## Laravel 設定
 

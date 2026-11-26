@@ -27,8 +27,7 @@ use Mattmy\OfficeConverter\Facades\Office;
 $document = Office::fromContent($bytes, InputFormat::DOCX);
 ```
 
-Always provide an `InputFormat`; the package does not guess the format from bytes. The complete `$bytes`
-string occupies PHP memory.
+Pass the `InputFormat` that matches your bytes. PHP holds the entire `$bytes` string in memory.
 
 ## Laravel upload
 
@@ -38,16 +37,23 @@ use Mattmy\OfficeConverter\Facades\Office;
 $document = Office::fromUploadedFile($request->file('document'));
 ```
 
-The upload must be valid and readable. The package checks its original filename extension and contents;
-it does not rely on the browser's MIME type.
-
-Validate request authorization and application-specific upload limits before passing the file to the package.
+Validate that the request contains a valid, readable `UploadedFile` and enforce your application's authorization and
+upload limits before calling `fromUploadedFile()`. The package uses the original filename extension and checks
+the file contents. The browser's MIME type is ignored.
 
 ## Format checks
 
-See [Supported conversions](./supported-conversions) for all accepted formats and their outputs.
-TXT and CSV must be UTF-8 regardless of the input method. Legacy DOC, XLS, and PPT are checked only for an
-OLE container signature; a wrong document family may be rejected later by LibreOffice as `ConversionFailed`.
+The same checks apply to all three input methods.
+
+- TXT, CSV, HTML, and SVG must be valid UTF-8 throughout.
+- For HTML, the package looks for an `html` opening tag or HTML doctype at the start of the file, skipping a
+  UTF-8 BOM, whitespace, and leading comments. This is a check for an opening marker, not for valid HTML syntax.
+- SVG must be well-formed XML with an `svg` root. A very large attribute can hit the XML parser's limit even
+  when the file is below the configured size limit.
+- For DOC, XLS, and PPT, the package checks the OLE signature. LibreOffice can still reject a file if its
+  actual format differs from the declared format.
+
+[Supported conversions](./supported-conversions)
 
 ## One conversion attempt
 

@@ -24,14 +24,17 @@ php artisan vendor:publish --tag=office-converter-config
 | `max_output_bytes` | — | 200 MiB | 轉換完成後的輸出大小上限 |
 | `temporary_directory` | — | `storage/framework/laravel-office-converter` | 轉換暫存檔案的上層資料夾 |
 
-`binary` 必須是非空字串；`timeout` 必須是有限的正整數或正浮點數；兩個大小上限必須是正整數，單位為位元組。
-暫存資料夾必須是可建立、可寫入的本機絕對路徑。設定無效時會拋出 `EnvironmentUnavailable`。
+`binary` 必須是非空字串。`timeout` 必須是有限的正整數或正浮點數。
+兩個大小上限都須填入正整數，單位是位元組，適用於整個檔案，包含 HTML 與 SVG。暫存資料夾須使用
+本機絕對路徑。套件必須能在需要時建立該資料夾，並能寫入其中。
 
-輸出大小上限在 LibreOffice 結束後才檢查，不會限制轉換期間使用的磁碟空間。
+套件在建立 `OfficeDocument` 時讀取並驗證設定。設定無效會拋出 `EnvironmentUnavailable`。
+該物件的轉換會沿用建立時的設定。如果使用 Laravel `config:cache`，請在修改設定檔或
+`LIBREOFFICE_BINARY` 後重建設定快取。
+
+程序結束後才會檢查輸出大小，因此轉換期間的暫存磁碟用量可能超過這個上限。
 
 ## 執行範圍
 
-`LIBREOFFICE_BINARY` 可指向 LibreOffice，或你自行選擇的相容執行檔。逾時控制只涵蓋套件直接管理的
-程序，不保證終止所有衍生程序。其他執行環境設定由應用程式負責，詳見[效能與安全](./performance-and-security)。
-
-每次建立輸入物件時，套件會讀取並驗證設定，後續轉換沿用同一份設定。可搭配 Laravel `config:cache` 使用。
+`LIBREOFFICE_BINARY` 可指定 LibreOffice 或相容的執行檔。逾時只適用於套件直接管理的程序。
+[效能與安全](./performance-and-security)
